@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRD-Accel — directional mouse sensitivity for Windows (CS2, Valorant, R6, Warzone, Apex)</title>
+<meta name="description" content="MRD-Accel is a free directional mouse sensitivity tool for Windows. RawAccel's acceleration math plus a per-angle gain field: aim faster where you overshoot, slower where you flick short. Works with CS2, Valorant, Rainbow Six Siege, Call of Duty, Warzone, Apex Legends and Aim Lab.">
+<meta name="keywords" content="raw accel, rawaccel, directional mouse sensitivity, improve aim cs2, valorant sensitivity, mouse acceleration, aim trainer, per angle sensitivity, windows mouse filter, apex legends aim, warzone aim, rainbow six siege aim">
+<link rel="canonical" href="https://0o0mrd0o0.github.io/MRD-Accel/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MRD-Accel — directional mouse sensitivity for Windows">
+<meta property="og:description" content="Per-angle gain on top of RawAccel's acceleration math. Aim faster where you overshoot, slower where you flick short. Free, open source, single-file installer.">
+<meta property="og:url" content="https://0o0mrd0o0.github.io/MRD-Accel/">
+<meta property="og:image" content="https://raw.githubusercontent.com/0o0MRD0o0/MRD-Accel/main/docs/app-field.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --bg:#0b0c0e; --panel:#12141a; --line:#23262e; --ink:#e8eaed; --dim:#8b909b; --lime:#d7f24a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:940px; margin:0 auto; padding:48px 24px 80px; }
+  h1 { font-size:40px; line-height:1.15; margin:0 0 8px; letter-spacing:-.02em; }
+  h1 span { color:var(--lime); }
+  h2 { font-size:22px; margin:48px 0 12px; letter-spacing:-.01em; }
+  p.lead { color:var(--dim); font-size:18px; margin:0 0 28px; }
+  a { color:var(--lime); }
+  img.shot { width:100%; height:auto; border:1px solid var(--line); border-radius:10px; display:block; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; margin:28px 0 8px; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:8px; text-decoration:none;
+         font-weight:600; font-size:15px; border:1px solid var(--line); color:var(--ink); }
+  .btn.primary { background:var(--lime); color:#0b0c0e; border-color:var(--lime); }
+  .note { color:var(--dim); font-size:14px; margin:10px 0 0; }
+  video { width:100%; height:auto; border:1px solid var(--line); border-radius:10px; display:block; background:#000; }
+  ul { padding-left:20px; }
+  li { margin:6px 0; }
+  code { background:var(--panel); border:1px solid var(--line); padding:1px 6px; border-radius:4px; font-size:14px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:600; }
+  details { border-bottom:1px solid var(--line); padding:12px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--dim); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>MRD-Accel — <span>directional</span> mouse sensitivity for Windows</h1>
+<p class="lead">RawAccel's acceleration math, plus a per-angle gain field. Aim faster where
+you overshoot, slower where you flick short — every direction gets its own multiplier.</p>
+
+<div class="cta">
+  <a class="btn primary" href="https://github.com/0o0MRD0o0/MRD-Accel/releases/latest">Download for Windows</a>
+  <a class="btn" href="https://github.com/0o0MRD0o0/MRD-Accel">Source on GitHub</a>
+</div>
+<p class="note">Windows 10/11 x64 · single 724 KB file · no runtime, no .NET, no driver bundled</p>
+
+<img class="shot" src="app-field.png" alt="MRD-Accel directional gain field with 16 nodes and the Interception backend filtering">
+
+<h2>Watch it</h2>
+<video controls preload="none" poster="app-field.png"
+       src="https://github.com/0o0MRD0o0/MRD-Accel/releases/download/v1.0.0/MRD-ACCEL.mp4">
+  Your browser does not support video. <a href="https://github.com/0o0MRD0o0/MRD-Accel/releases/download/v1.0.0/MRD-ACCEL.mp4">Download the walkthrough</a>.
+</video>
+
+<h2>What it does that RawAccel does not</h2>
+<ul>
+  <li><strong>Gain by direction, not just speed.</strong> A node at 90° of 1.20× makes
+      rightward movement 20% faster and leaves every other angle alone.</li>
+  <li><strong>8 to 64 draggable nodes</strong> around the compass, interpolated with linear,
+      cosine or periodic Catmull-Rom.</li>
+  <li><strong>Calibration that measures your own overshoot</strong> per direction and overlays
+      it on the radar as a dashed polygon, then softens the sectors you overshoot.</li>
+  <li><strong>Full RawAccel profile support</strong> — classic, jump, natural, synchronous,
+      power, lookup and none, with domain/range weights, speed clamp, angle snap, rotation
+      and fractional carry. It imports your existing RawAccel <code>settings.json</code>.</li>
+</ul>
+
+<h2>Which games does it help with?</h2>
+<p>The field is per-direction, so it pays off wherever your flicks are asymmetric — you
+overshoot left but undershoot right, or your vertical is slower than your horizontal.
+It works on the raw mouse device, so any Windows game that reads raw input gets the same
+treatment; there is no per-game profile to maintain.</p>
+<table>
+  <tr><th>Game</th><th>Where directional gain earns its keep</th></tr>
+  <tr><td><strong>Counter-Strike 2</strong></td><td>flick and counter-strafe aim, vertical recoil control</td></tr>
+  <tr><td><strong>Valorant</strong></td><td>one-tap flicks and spray transfer; identical sensitivity in every direction is not how hands work</td></tr>
+  <tr><td><strong>Rainbow Six Siege</strong></td><td>tight horizontal swings around corners, small vertical holds</td></tr>
+  <tr><td><strong>Call of Duty / Warzone</strong></td><td>tracking and recoil, where vertical and horizontal want different gains</td></tr>
+  <tr><td><strong>Apex Legends</strong></td><td>close-range tracking with asymmetric strafe</td></tr>
+  <tr><td><strong>Aim Lab / KovaaK's</strong></td><td>measure the asymmetry first, then correct it and re-test</td></tr>
+  <tr><td><strong>GTA VI and anything else on Windows</strong></td><td>same pipeline — the filter sits under the game, not inside it</td></tr>
+</table>
+
+<h2>Install</h2>
+<p>Download the setup, run it, accept UAC. It installs to
+<code>%ProgramFiles%\MRD-Accel</code>, adds a Start Menu entry and an uninstaller, and
+starts in <code>preview</code> mode. For real filtering you also install the
+<a href="https://github.com/oblitum/Interception/releases">Interception</a> driver once
+and reboot — the app tells you which mode is live in the header.</p>
+
+<h2>Questions</h2>
+<details><summary>Is this a cheat?</summary>
+<p>No. It never reads or writes game memory, never touches the process, and has no
+overlay. It filters mouse packets at the driver level, exactly like RawAccel, which is
+used openly by competitive players. Check your game's terms before you run any input
+filter — that is true of every tool in this category.</p></details>
+
+<details><summary>How is this different from RawAccel?</summary>
+<p>RawAccel's gain is a function of speed. MRD-Accel adds a second stage after
+acceleration that scales the output by the angle you are moving in. Your acceleration
+curve behaves exactly as it did; the directional field rides on top of it.</p></details>
+
+<details><summary>Will it work without the Interception driver?</summary>
+<p>Yes, in <code>preview</code> mode: the radar, calibration and every number are driven
+by your real mouse, but movement is not modified. A user-mode hook cannot consume a
+packet Windows has already delivered.</p></details>
+
+<details><summary>Why does Windows SmartScreen warn me?</summary>
+<p>The setup is not code-signed yet. SmartScreen shows "Windows protected your PC" —
+choose More info → Run anyway. The SHA-256 for every build is published in the release
+notes so you can verify the download.</p></details>
+
+<details><summary>Does it work with a high polling rate mouse?</summary>
+<p>Yes — 1000 Hz and above, with an optional polling-rate lock. The filter receives
+packets before Windows does and re-injects them, so nothing is coalesced.</p></details>
+
+<footer>
+  <p>MRD-Accel is free and open source. Acceleration math is a port of
+  <a href="https://github.com/a1xd/rawaccel">RawAccel</a>; the filter backend is
+  <a href="https://github.com/oblitum/Interception">Interception</a>. Neither is bundled.</p>
+</footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MRD-Accel",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "Directional mouse sensitivity for Windows. RawAccel's acceleration math plus a per-angle gain field: aim faster where you overshoot, slower where you flick short.",
+  "url": "https://0o0mrd0o0.github.io/MRD-Accel/",
+  "downloadUrl": "https://github.com/0o0MRD0o0/MRD-Accel/releases/latest",
+  "softwareVersion": "1.0.0",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "screenshot": "https://raw.githubusercontent.com/0o0MRD0o0/MRD-Accel/main/docs/app-field.png",
+  "keywords": "raw accel, directional mouse sensitivity, mouse acceleration, improve aim, cs2, valorant, rainbow six siege, warzone, apex legends, aim lab"
+}
+</script>
+</body>
+</html>

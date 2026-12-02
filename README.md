@@ -15,6 +15,28 @@ Download: [Releases](../../releases/latest) - or build it yourself: `bin\MRD-Acc
 
 ---
 
+## Which games does this help with?
+
+The field is per-direction, so it pays off wherever your flicks are asymmetric — you
+overshoot left but undershoot right, or your vertical is slower than your horizontal.
+It filters the raw mouse device, so any Windows game that reads raw input gets the same
+treatment. There is no per-game profile to maintain.
+
+| game | where directional gain earns its keep |
+|---|---|
+| **Counter-Strike 2** | flick and counter-strafe aim, vertical recoil control |
+| **Valorant** | one-tap flicks and spray transfer — identical gain in every direction is not how hands work |
+| **Rainbow Six Siege** | wide horizontal swings around corners, small vertical holds |
+| **Call of Duty / Warzone** | tracking and recoil, where vertical and horizontal want different gains |
+| **Apex Legends** | close-range tracking with asymmetric strafe |
+| **Aim Lab / KovaaK's** | measure the asymmetry first, correct it, re-test |
+| **GTA VI and anything else on Windows** | same pipeline — the filter sits under the game, not inside it |
+
+This is not a cheat and not an overlay: it never reads or writes game memory, never
+touches the game process, and has no injection. It filters mouse packets at the driver
+level, the same way RawAccel does. Check your game's terms before running any input
+filter — that is true of every tool in this category.
+
 ## Install
 
 Grab **`MRD-Accel-Setup-<version>.exe`** from the
@@ -77,7 +99,29 @@ the UI are driven by your actual mouse. It simply cannot change movement, becaus
 user-mode hook cannot consume the packet that Windows already delivered — doing it with
 Raw Input plus `SendInput` would double your movement instead of scaling it.
 
-### Installing the Interception backend
+### Which games does this help with?
+
+The field is per-direction, so it pays off wherever your flicks are asymmetric — you
+overshoot left but undershoot right, or your vertical is slower than your horizontal.
+It filters the raw mouse device, so any Windows game that reads raw input gets the same
+treatment. There is no per-game profile to maintain.
+
+| game | where directional gain earns its keep |
+|---|---|
+| **Counter-Strike 2** | flick and counter-strafe aim, vertical recoil control |
+| **Valorant** | one-tap flicks and spray transfer — identical gain in every direction is not how hands work |
+| **Rainbow Six Siege** | wide horizontal swings around corners, small vertical holds |
+| **Call of Duty / Warzone** | tracking and recoil, where vertical and horizontal want different gains |
+| **Apex Legends** | close-range tracking with asymmetric strafe |
+| **Aim Lab / KovaaK's** | measure the asymmetry first, correct it, re-test |
+| **GTA VI and anything else on Windows** | same pipeline — the filter sits under the game, not inside it |
+
+This is not a cheat and not an overlay: it never reads or writes game memory, never
+touches the game process, and has no injection. It filters mouse packets at the driver
+level, the same way RawAccel does. Check your game's terms before running any input
+filter — that is true of every tool in this category.
+
+## Installing the Interception backend
 
 The filter runs through the Interception driver (a signed keyboard/mouse filter driver).
 Nothing in this repo ships it.
@@ -202,3 +246,23 @@ Not verified:
 - no kernel driver is included. RawAccel's own signed `rawaccel.sys` cannot be reused,
   because its gain is a function of speed only; per-direction gain would have to live
   in a new driver, and the WDK is not installed here.
+
+## FAQ
+
+**Is this a cheat?** No. No memory reads, no injection, no overlay, no game process
+access. It filters mouse packets in the driver, like RawAccel.
+
+**How is this different from RawAccel?** RawAccel's gain is a function of speed.
+MRD-Accel adds a stage after acceleration that scales output by the angle you are moving
+in. Your curve is unchanged; the field rides on top of it.
+
+**Does it work without the Interception driver?** Yes, in `preview` mode â€” every number
+on screen is driven by your real mouse, but movement is not modified.
+
+**Will it work in CS2 / Valorant / Siege / Warzone / Apex / Aim Lab?** It works on the
+raw mouse device, so any Windows game that reads raw input gets the same treatment.
+
+**Does it support a 1000 Hz mouse?** Yes, with an optional polling-rate lock.
+
+**Why does SmartScreen warn me?** The build is not code-signed yet. More info â†’ Run
+anyway, and check the SHA-256 published in the release notes.
