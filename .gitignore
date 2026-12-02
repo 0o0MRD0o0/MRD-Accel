@@ -9,9 +9,15 @@ obj/
 *.exp
 *.res
 
-# ---- release artifacts (upload to Releases, don't commit) ------------------
-dist/
+# ---- build / release artifacts ---------------------------------------------
+# Only the shipped setup is tracked, so the repo carries a ready-to-run binary.
+# Everything else that the compiler drops stays out of history.
+dist/*
+!dist/MRD-Accel-Setup-*.exe
 *.exe
+!dist/MRD-Accel-Setup-*.exe
+# the -plain twin is a diagnostic build; never ship it
+dist/*-plain.exe
 *.msi
 *.dll
 
