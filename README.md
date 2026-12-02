@@ -13,6 +13,10 @@ Every node can be dragged. Between nodes the curve is interpolated, so 45°, 135
 
 Download: [Releases](../../releases/latest) - or build it yourself: `bin\MRD-Accel.exe`.
 
+**New here?** Read the [user guide](docs/GUIDE.md) — every card in the window, what each
+slider does, and how to run the calibration task. It is the difference between installing
+this and getting anything out of it.
+
 ---
 
 ## Which games does this help with?

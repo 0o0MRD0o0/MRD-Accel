@@ -51,6 +51,7 @@ you overshoot, slower where you flick short — every direction gets its own mul
 
 <div class="cta">
   <a class="btn primary" href="https://github.com/0o0MRD0o0/MRD-Accel/releases/latest">Download for Windows</a>
+  <a class="btn" href="https://github.com/0o0MRD0o0/MRD-Accel/blob/main/docs/GUIDE.md">User guide</a>
   <a class="btn" href="https://github.com/0o0MRD0o0/MRD-Accel">Source on GitHub</a>
 </div>
 <p class="note">Windows 10/11 x64 · single 724 KB file · no runtime, no .NET, no driver bundled</p>
@@ -98,6 +99,20 @@ treatment; there is no per-game profile to maintain.</p>
 starts in <code>preview</code> mode. For real filtering you also install the
 <a href="https://github.com/oblitum/Interception/releases">Interception</a> driver once
 and reboot — the app tells you which mode is live in the header.</p>
+
+<h2>Every control, explained</h2>
+<p>The <a href="https://github.com/0o0MRD0o0/MRD-Accel/blob/main/docs/GUIDE.md">user
+guide</a> walks the window card by card, with ranges, defaults and what to change by
+symptom. Short version:</p>
+<table>
+  <tr><th>Card</th><th>What it is for</th></tr>
+  <tr><td><strong>Directional field</strong></td><td>the radar on the left. Drag nodes to set per-angle gain; Shift snaps, right-click resets</td></tr>
+  <tr><td><strong>ENGINE</strong></td><td>which backend is live, the device readout, and the master filter toggle</td></tr>
+  <tr><td><strong>CALIBRATION</strong></td><td>36 flicks across 3 sessions measure your real overshoot per direction; <em>Apply bias to field</em> then softens the sectors you overshoot</td></tr>
+  <tr><td><strong>DIRECTIONAL FIELD</strong></td><td>8 to 64 nodes, three interpolation modes, a gain floor, and a one-click example shape</td></tr>
+  <tr><td><strong>ACCELERATION</strong></td><td>RawAccel's curve: mode, gain cap, cap mode, input offset, smoothing</td></tr>
+  <tr><td><strong>OUTPUT</strong></td><td>mouse and output DPI, polling rate, rotation, angle snap, input smoothing</td></tr>
+</table>
 
 <h2>Questions</h2>
 <details><summary>Is this a cheat?</summary>
