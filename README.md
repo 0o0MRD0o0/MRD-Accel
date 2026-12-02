@@ -9,6 +9,8 @@ Every node can be dragged. Between nodes the curve is interpolated, so 45°, 135
 
 ![MRD-Accel - the directional gain field at full screen, 16 nodes, Interception backend filtering](docs/app-field.png)
 
+▶ **[Watch the 5-minute walkthrough](https://github.com/0o0MRD0o0/MRD-Accel/releases/download/v1.0.0/MRD-ACCEL.mp4)** — install, the field, calibration, and what each card does.
+
 Download: [Releases](../../releases/latest) - or build it yourself: `bin\MRD-Accel.exe`.
 
 ---
