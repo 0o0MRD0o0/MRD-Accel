@@ -7,7 +7,7 @@ The field is a closed curve over compass angles: 0° up, 90° right, 180° down,
 Every node can be dragged. Between nodes the curve is interpolated, so 45°, 135°, 225°,
 315° and everything between get their own multiplier.
 
-![MRD-Accel - the directional gain field, 16 nodes, 1.11x average gain, FILTERING](docs/app-field.png)
+![MRD-Accel - the directional gain field at full screen, 16 nodes, Interception backend filtering](docs/app-field.png)
 
 Download: [Releases](../../releases/latest) - or build it yourself: `bin\MRD-Accel.exe`.
 
