@@ -1,0 +1,32 @@
+# ---- build output ----------------------------------------------------------
+bin/
+build/
+obj/
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.res
+
+# ---- release artifacts (upload to Releases, don't commit) ------------------
+dist/
+*.exe
+*.msi
+*.dll
+
+# ---- installer scratch -----------------------------------------------------
+installer/staging/
+installer/gen/
+installer/vendor/
+installer/assets/*.png
+
+# ---- sealed source container ----------------------------------------------
+vault/*.vault
+vault/restored/
+
+# ---- local state -----------------------------------------------------------
+settings.json
+*.log
+.vs/
+.vscode/

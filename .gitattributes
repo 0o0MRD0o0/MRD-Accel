@@ -1,0 +1,13 @@
+# Normalize line endings so the tree is identical on any clone.
+* text=auto eol=lf
+
+# Windows scripts stay CRLF — cmd.exe chokes on LF-only .bat in some paths.
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binary assets: never diff, never convert.
+*.ico  binary
+*.png  binary
+*.exe  binary
+*.dll  binary
