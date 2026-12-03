@@ -13,10 +13,17 @@ call "%VSPATH%\Common7\Tools\VsDevCmd.bat" -arch=x64 -no_logo >nul
 if not exist bin mkdir bin
 if not exist build mkdir build
 
+echo [*] compiling resources
+rc /nologo /fo build\app.res app.rc
+if errorlevel 1 (
+  echo [!] resource build failed
+  exit /b 1
+)
+
 echo [*] compiling
 cl /nologo /std:c++17 /EHsc /O2 /W3 /MT /DUNICODE /D_UNICODE /DNOMINMAX ^
    /Fe:bin\MRD-Accel.exe /Fo:build\ ^
-   src\main.cpp src\ui.cpp src\app.cpp src\core.cpp ^
+   src\main.cpp src\ui.cpp src\app.cpp src\core.cpp build\app.res ^
    /link /SUBSYSTEM:WINDOWS ^
    gdiplus.lib shell32.lib user32.lib gdi32.lib ole32.lib advapi32.lib
 if errorlevel 1 (

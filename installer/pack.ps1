@@ -49,9 +49,11 @@ if (-not $SkipBuild) {
 @echo off
 call "$vcvars" -arch=x64 -no_logo >nul
 cd /d "$root"
+rc /nologo /fo "$stage\app.res" app.rc
+if errorlevel 1 exit /b 1
 cl /nologo /std:c++17 /EHsc /O2 /GL /W3 /MT /GS /guard:cf /DUNICODE /D_UNICODE /DNOMINMAX ^
    /Fe:"$stage\MRD-Accel.exe" /Fo:"$objA\\" ^
-   src\main.cpp src\ui.cpp src\app.cpp src\core.cpp ^
+   src\main.cpp src\ui.cpp src\app.cpp src\core.cpp "$stage\app.res" ^
    /link /LTCG /OPT:REF /OPT:ICF /DYNAMICBASE /HIGHENTROPYVA /NXCOMPAT /GUARD:CF ^
    /SUBSYSTEM:WINDOWS /DEBUG:NONE ^
    gdiplus.lib shell32.lib user32.lib gdi32.lib ole32.lib advapi32.lib

@@ -1,0 +1,33 @@
+#include <windows.h>
+
+// Window, taskbar and Explorer icon for MRD-Accel. One icon, seven sizes.
+#define IDI_APPICON 1
+IDI_APPICON ICON "assets\\mrd.ico"
+
+// Without this the exe shows an empty Description and Version in Properties,
+// which is also one of the features heuristic scanners score as "unknown binary".
+1 VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "MRD"
+            VALUE "FileDescription",  "MRD-Accel - directional mouse sensitivity"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "MRD-Accel"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 MRD"
+            VALUE "OriginalFilename", "MRD-Accel.exe"
+            VALUE "ProductName",      "MRD-Accel"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
